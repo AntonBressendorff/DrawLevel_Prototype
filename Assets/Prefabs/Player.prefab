@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8984235399251052128}
   - component: {fileID: 8744586084103801088}
   - component: {fileID: 9018072041923281724}
+  - component: {fileID: 8603002019341579851}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -157,3 +158,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 1}
   m_Direction: 0
+--- !u!114 &8603002019341579851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8751461323709447709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28b623db6f4b7914d80f44623b3a7475, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 5
+  jumpForce: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0

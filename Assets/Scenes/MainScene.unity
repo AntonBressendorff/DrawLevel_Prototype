@@ -340,6 +340,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1961071331
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1961071333}
+  - component: {fileID: 1961071332}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1961071332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961071331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1ef1729e26b255499915ea4d6d32e98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhotoLevelController
+  testImage: 1
+  testImageTexture: {fileID: 2800000, guid: d1840a6cdfd7dc34bbf56a5b5f7943b8, type: 3}
+  gameCamera: {fileID: 519420031}
+  player: {fileID: 1978915783}
+  coinPrefab: {fileID: 4823730999523798535, guid: 1286123cfe2bb6a449f373d32a28dcd6, type: 3}
+  serverUrl: http://127.0.0.1:8000/process
+  pixelsPerUnit: 100
+  wallThickness: 0.15
+--- !u!4 &1961071333
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961071331}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.46588, y: -3.03255, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1978915782 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8751461323709447709, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+  m_PrefabInstance: {fileID: 6835273960164733707}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1978915783 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7581192163623610589, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+  m_PrefabInstance: {fileID: 6835273960164733707}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1978915784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978915782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28b623db6f4b7914d80f44623b3a7475, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 5
+  jumpForce: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &6835273960164733707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -392,10 +471,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8751461323709447709, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8984235399251052128, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Color.b
+      value: 0.19841488
+      objectReference: {fileID: 0}
+    - target: {fileID: 8984235399251052128, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Color.g
+      value: 0.83396226
+      objectReference: {fileID: 0}
+    - target: {fileID: 8984235399251052128, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Color.r
+      value: 0.17466003
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8603002019341579851, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8751461323709447709, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1978915784}
   m_SourcePrefab: {fileID: 100100000, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -404,3 +503,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 6835273960164733707}
+  - {fileID: 1961071333}
