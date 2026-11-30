@@ -417,7 +417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
-  jumpForce: 9
+  jumpForce: 11
   groundCheckDistance: 0.05
   groundLayer:
     serializedVersion: 2
