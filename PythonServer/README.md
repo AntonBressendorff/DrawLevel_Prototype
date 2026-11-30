@@ -2,13 +2,9 @@
 
 
 
-**1.** run "python -m venv venv" in terminal
 
 
-
-
-
-**2.** Activate environment:
+**1.** Activate environment:
 
 
 
@@ -22,11 +18,11 @@
 
 
 
-**3.** install packages: "pip install -r requirements.txt"
+**2.** install packages: "pip install -r requirements.txt"
 
 
 
 
 
-**4.** start server with: "python server.py"
+**3.** start server with: "python server.py"
 
