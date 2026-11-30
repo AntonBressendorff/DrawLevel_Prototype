@@ -2,6 +2,12 @@ To run game:
 
 
 
+0\. Watch the short showcase video (30s) in the "VideoShowcase" folder
+
+
+
+
+
 1. Setup and start python server (instructions in folder).
 
 
