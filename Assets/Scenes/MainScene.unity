@@ -369,14 +369,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1ef1729e26b255499915ea4d6d32e98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhotoLevelController
-  testImage: 1
-  testImageTexture: {fileID: 2800000, guid: d1840a6cdfd7dc34bbf56a5b5f7943b8, type: 3}
+  testImage: 0
+  testImageTexture: {fileID: 2800000, guid: 3a2321fc948a87945a8e6feb525184d4, type: 3}
   gameCamera: {fileID: 519420031}
   player: {fileID: 1978915783}
   coinPrefab: {fileID: 4823730999523798535, guid: 1286123cfe2bb6a449f373d32a28dcd6, type: 3}
   serverUrl: http://127.0.0.1:8000/process
   pixelsPerUnit: 100
   wallThickness: 0.15
+  coinClearRadius: 0.3
+  minCoinMoveDistance: 3
 --- !u!4 &1961071333
 Transform:
   m_ObjectHideFlags: 0
@@ -415,7 +417,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
-  jumpForce: 10
+  jumpForce: 9
+  groundCheckDistance: 0.05
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -486,6 +489,18 @@ PrefabInstance:
     - target: {fileID: 8984235399251052128, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
       propertyPath: m_Color.r
       value: 0.17466003
+      objectReference: {fileID: 0}
+    - target: {fileID: 9018072041923281724, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9018072041923281724, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9018072041923281724, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.000000042574747
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8603002019341579851, guid: b3c9e762807dbea44b1bdbe6155d36ca, type: 3}

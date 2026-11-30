@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -25,6 +24,17 @@ public class PhotoLevelController : MonoBehaviour
     private GameObject generatedRoot;
     private Texture2D currentTexture;
     private Sprite currentSprite;
+
+    private float levelWidth;
+    private float levelHeight;
+
+    private bool hasCoinPosition = false;
+    private Vector2 coinPosition;
+
+    [Header("Coin Settings")]
+    public float coinClearRadius = 0.3f;
+    public float minCoinMoveDistance = 3f;
+
     private string status = "Starting camera...";
 
     private int score = 0;
@@ -61,6 +71,7 @@ public class PhotoLevelController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.C))
         {
+            Debug.Log("C pressed");
             CaptureImage();
         }
     }
@@ -89,7 +100,12 @@ public class PhotoLevelController : MonoBehaviour
                 return;
             }
 
-            if (!webcam.didUpdateThisFrame)
+            // if (!webcam.didUpdateThisFrame)
+            // {
+            //     status = "Waiting for camera...";
+            //     return;
+            // }
+            if (webcam.width < 100)
             {
                 status = "Waiting for camera...";
                 return;
@@ -103,6 +119,7 @@ public class PhotoLevelController : MonoBehaviour
         StartCoroutine(ProcessImage(capture));
     }
 
+    //for manually added images
     Texture2D CropTexture(Texture2D source)
     {
         int width = source.width;
@@ -148,6 +165,7 @@ public class PhotoLevelController : MonoBehaviour
         return result;
     }
 
+    // for captured images
     Texture2D Crop(WebCamTexture source)
     {
         int width = source.width;
@@ -281,6 +299,9 @@ public class PhotoLevelController : MonoBehaviour
         float worldWidth = data.width / pixelsPerUnit;
         float worldHeight = data.height / pixelsPerUnit;
 
+        levelWidth = worldWidth;
+        levelHeight = worldHeight;
+
         //create background from original capture
         GameObject background = new GameObject("Background");
 
@@ -354,7 +375,7 @@ public class PhotoLevelController : MonoBehaviour
 
 
         //generate outer bound based on image edges
-        CreateBoundaries(worldWidth, worldHeight);
+        CreateBoundaries(worldWidth, worldHeight, generatedRoot.transform);
         
         // GameObject boundaries = 
         //     new GameObject("LevelBoundaries");
@@ -388,16 +409,18 @@ public class PhotoLevelController : MonoBehaviour
         Physics2D.SyncTransforms();
 
         //spawn coin in upper half level
-        SpawnCoin(worldWidth, worldHeight);
+        // SpawnCoin(worldWidth, worldHeight);
+        SpawnCoin();
     }
 
-    private void CreateBoundaries(float width, float height)
+    private void CreateBoundaries(float width, float height, Transform parent)
     {
         float halfWidth = width / 2f;
         float halfHeight = height / 2f;
 
         // Side and top boundaries
         GameObject walls = new GameObject("Walls");
+        walls.transform.SetParent(parent, false);
 
         EdgeCollider2D wallCollider =
             walls.AddComponent<EdgeCollider2D>();
@@ -412,7 +435,7 @@ public class PhotoLevelController : MonoBehaviour
 
         // Bottom boundary - also acts as ground
         GameObject bottom = new GameObject("BottomBoundary");
-
+        bottom.transform.SetParent(parent, false);
         bottom.layer = LayerMask.NameToLayer("Platforms");
 
         EdgeCollider2D bottomCollider =
@@ -425,43 +448,69 @@ public class PhotoLevelController : MonoBehaviour
         };
     }
 
-    void SpawnCoin(float worldWidth, float worldHeight)
-    {
-        Vector2 coinPosition = Vector2.zero;
+    // void SpawnCoin(float worldWidth, float worldHeight)
+    // {
+    //     Vector2 coinPosition = Vector2.zero;
 
-        LayerMask platforms =
-            LayerMask.GetMask("Platforms");
+    //     LayerMask platforms =
+    //         LayerMask.GetMask("Platforms");
         
-        bool foundPosition = false;
+    //     bool foundPosition = false;
 
-        for (int i = 0; i < 100; i++)
+    //     for (int i = 0; i < 100; i++)
+    //     {
+    //         float x = Random.Range(
+    //             -worldWidth / 2f + 0.5f,
+    //             worldWidth / 2f - 0.5f
+    //         );
+
+    //         float y = Random.Range(
+    //             0.2f,
+    //             worldHeight / 2f - 0.5f
+    //         );
+
+    //         Vector2 candidate = new Vector2(x, y);
+
+    //         if (!Physics2D.OverlapPoint(candidate, platforms))
+    //         {
+    //             coinPosition = candidate;
+    //             foundPosition = true;
+    //             break;
+    //         }
+    //     }
+
+    //     if (!foundPosition)
+    //     {
+    //         coinPosition = new Vector2(
+    //             0,
+    //             worldHeight / 2f - 0.8f
+    //         );
+    //     }
+
+    //     GameObject coin = Instantiate(
+    //         coinPrefab,
+    //         coinPosition,
+    //         Quaternion.identity,
+    //         generatedRoot.transform
+    //     );
+
+    //     CoinPickup pickup = coin.GetComponent<CoinPickup>();
+
+    //     pickup.levelController = this;
+    // }
+
+    void SpawnCoin()
+    {
+        LayerMask platforms = LayerMask.GetMask("Platforms");
+
+        bool inBounds = 
+            Mathf.Abs(coinPosition.x) < levelWidth / 2f - 0.3f &&
+            Mathf.Abs(coinPosition.y) < levelHeight / 2f - 0.3f; 
+        
+        if (!hasCoinPosition || !inBounds)
         {
-            float x = Random.Range(
-                -worldWidth / 2f + 0.5f,
-                worldWidth / 2f - 0.5f
-            );
-
-            float y = Random.Range(
-                0.2f,
-                worldHeight / 2f - 0.5f
-            );
-
-            Vector2 candidate = new Vector2(x, y);
-
-            if (!Physics2D.OverlapPoint(candidate, platforms))
-            {
-                coinPosition = candidate;
-                foundPosition = true;
-                break;
-            }
-        }
-
-        if (!foundPosition)
-        {
-            coinPosition = new Vector2(
-                0,
-                worldHeight / 2f - 0.8f
-            );
+            coinPosition = FindCoinPosition(null);
+            hasCoinPosition = true;
         }
 
         GameObject coin = Instantiate(
@@ -476,11 +525,41 @@ public class PhotoLevelController : MonoBehaviour
         pickup.levelController = this;
     }
 
+    Vector2 FindCoinPosition(Vector2? avoid)
+    {
+        LayerMask platforms = LayerMask.GetMask("Platforms");
+
+        for (int i = 0; i < 100; i++)
+        {
+            Vector2 candidate = new Vector2(
+                Random.Range(-levelWidth / 2f + 0.5f, levelWidth / 2f - 0.5f),
+                Random.Range(0.2f, levelHeight / 2f - 0.5f)
+            );
+
+            if (avoid.HasValue && Vector2.Distance(candidate, avoid.Value) < minCoinMoveDistance)
+            {
+                continue;
+            }
+
+            if (!Physics2D.OverlapCircle(candidate, coinClearRadius, platforms))
+            {
+                return candidate;
+            }
+        }
+
+        //fallback
+        return new Vector2(0, levelHeight / 2f - 0.8f);
+    }
+
     public void CoinCollected()
     {
         score++;
 
-        status = "Coin collected! Press C for a new level.";
+        coinPosition = FindCoinPosition(coinPosition);
+        hasCoinPosition = true;
+        SpawnCoin();
+
+        status = "Coin collected! Reach the new coin, or press C to edit level.";
 
         Debug.Log("Coins collected: " + score);
     }
@@ -495,6 +574,11 @@ public class PhotoLevelController : MonoBehaviour
         GUI.Label(
             new Rect(10, 70, 300, 30),
             "Coins: " + score
+        );
+
+        GUI.Label(
+            new Rect(10, 40, 600, 30),
+            status
         );
 
         if (webcam != null && webcam.isPlaying)
