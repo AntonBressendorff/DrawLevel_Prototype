@@ -20,9 +20,5 @@ To run game:
 
 
 
-4\. move with arrow keys and jump with space, collect coins, press "C" to make new capture.
-
-
-
-
+4\. move with arrow keys (or WASD) and jump with space, collect coins, press "C" to make new capture.
 

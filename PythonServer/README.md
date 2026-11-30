@@ -26,3 +26,11 @@
 
 **3.** start server with: "python server.py"
 
+
+
+
+
+
+
+\*If activating venv does not work a possible solution is: "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned" in terminal
+
